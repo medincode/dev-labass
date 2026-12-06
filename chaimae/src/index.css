@@ -558,3 +558,4 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .qs{grid-template-columns:repeat(4,1fr)}
 .md-badge{font-family:inherit;font-style:normal;font-weight:600;font-size:12px}
 .md-bubble::before{display:none}.md-bubble{margin-top:14px}.md-sign{display:block;margin-top:12px;font-family:inherit;font-style:normal;font-weight:600;font-size:15px;color:#a24b7e}
+.md-center{min-height:62vh;display:flex;flex-direction:column;justify-content:center}.md-back{text-align:center;font-size:13px;color:#a24b7e;opacity:.85;margin:0}

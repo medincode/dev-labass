@@ -71,6 +71,7 @@ export default function MotDoux() {
   return (
     <div className="scroll">
       <TitleLogo name="motsdoux" alt="Mots doux" />
+      <div className="md-center">
       <motion.div className="md-bubble" initial={{ y: 24, opacity: 0, scale: .95 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: .1 }}>
         <span className="md-badge">Mot doux du jour</span>
         <p className="md-msg" key={msg}>
@@ -80,6 +81,8 @@ export default function MotDoux() {
         </p>
         <span className="md-sign">- Mehdi</span>
       </motion.div>
+      <p className="md-back">Reviens demain pour un nouveau mot doux 💌</p>
+      </div>
     </div>
   )
 }
