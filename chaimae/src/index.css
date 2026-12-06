@@ -495,3 +495,5 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 
 .card.moodcard .sm.on img{border-radius:50%;padding:4px;background:var(--surf-hi);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(90,60,140,.16);box-sizing:content-box}
 .prcard.sk{flex:0 0 calc((100% - 10px)/2)}
+.prcard.sk1{flex:none;width:100%;padding:18px 14px;gap:10px;font-size:16px;text-align:center}
+.prcard.sk1 .chk.big{position:static;width:42px;height:42px;border-width:2.5px}

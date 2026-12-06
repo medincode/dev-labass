@@ -75,8 +75,3 @@ export function useGame() {
 }
 export { DAY }
 
-export type SkinLog = Record<string, string[]>
-export const SKIN = [
-  { id: 'matin', label: 'Matin', sub: 'Nettoyant · crème · SPF', icon: 'skin-matin' },
-  { id: 'soir', label: 'Soir', sub: 'Démaquillage · soin · nuit', icon: 'skin-soir' },
-] as const

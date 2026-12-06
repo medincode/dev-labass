@@ -11,11 +11,11 @@ import { NAME, acts, daysSince, dkey, hello, newCounter, useLocal, type Counter 
 
 export type Route = 'home' | 'prayer' | 'skincare' | 'cheat' | 'fitness' | 'meditation' | 'mood' | 'rewards'
 const HUB: { r: Route; label: string; icon: string; c: string; angle: number }[] = [
-  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -140 },
-  { r: 'skincare', label: 'Skincare', icon: 'skincare', c: 'var(--rose)', angle: 180 },
-  { r: 'fitness', label: 'Get fit', icon: 'fitness', c: 'var(--mint)', angle: -40 },
-  { r: 'meditation', label: 'Breath good', icon: 'meditation', c: 'var(--peach)', angle: 40 },
-  { r: 'cheat', label: 'Eat Clean', icon: 'cheat', c: 'var(--yel)', angle: 140 },
+  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -126 },
+  { r: 'skincare', label: 'Skincare', icon: 'skincare', c: 'var(--rose)', angle: 162 },
+  { r: 'fitness', label: 'Get fit', icon: 'fitness', c: 'var(--mint)', angle: -54 },
+  { r: 'meditation', label: 'Breath good', icon: 'meditation', c: 'var(--peach)', angle: 18 },
+  { r: 'cheat', label: 'Eat Clean', icon: 'cheat', c: 'var(--yel)', angle: 90 },
 ]
 const list = { show: { transition: { staggerChildren: .03 } } }
 const item = { hidden: { y: 26, opacity: 0, scale: .97 }, show: { y: 0, opacity: 1, scale: 1, transition: { type: 'spring' as const, stiffness: 260, damping: 20 } } }
@@ -34,7 +34,7 @@ export default function Home({ go }: { go: (r: Route) => void }) {
     { i: 'fitness', v: sessions, l: 'Séances', u: '' }, { i: 'meditation', v: ago === null ? '—' : ago === 0 ? 'Auj.' : ago === 1 ? 'Hier' : `${ago}j`, l: 'Breathing', u: '' },
   ]
   // Citation du jour : tirée au hasard mais stable pour la journée (pas modifiable).
-  const spin = useSpin(HUB.map(h => h.angle), 152, 178, 7)
+  const spin = useSpin(HUB.map(h => h.angle), 138, 160, 7)
   const q = Math.abs([...dkey()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) % QUOTES.length
   return (
     <motion.div className="scroll" variants={list} initial="hidden" animate="show">
