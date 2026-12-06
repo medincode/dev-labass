@@ -5,7 +5,7 @@ import Icon3D from '../components/Icon3D'
 import NavIcon from '../components/NavIcons'
 import TitleLogo from '../components/TitleLogo'
 import { PRAYERS, award, isFull, type PrayerLog } from '../game'
-import { NAME, dkey, useLocal } from '../store'
+import { dkey, useLocal } from '../store'
 
 const DOW = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 
@@ -27,7 +27,7 @@ export default function Prayer() {
   return (
     <div className="scroll">
       <TitleLogo name="priere" alt="Prière" />
-      <p className="sub">Tes 5 prières par jour · machallah {NAME}</p>
+      <p className="sub">Tes 5 prières par jour</p>
       <motion.div className="card glass" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .08 }}>
         <div className="row" style={{ marginBottom: 6 }}><h3 style={{ margin: 0 }}>Aujourd'hui</h3><small className="mute">{done.length}/{PRAYERS.length}</small></div>
         <div className="prgrid">
