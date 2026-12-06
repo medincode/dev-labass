@@ -539,3 +539,7 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .gr-btn.ok{color:var(--ink);background:rgba(223,242,230,.55)}
 .gr-btn .gr-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gr-area{width:100%;margin-top:10px;border-radius:18px;border:1px solid rgba(0,0,0,.08);background:#fff;padding:14px;font:inherit;font-size:16px;color:var(--ink);resize:none;outline:none}
+
+/* notifications transparentes (verre clair, sans flou pour rester léger) */
+.toast{background:rgba(255,255,255,.62);color:var(--ink);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(120,80,160,.18)}
+.toast small{opacity:1;color:var(--mute)}
