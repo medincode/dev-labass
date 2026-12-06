@@ -1,4 +1,4 @@
-import { DAY, acts, daysSince, dkey, newCounter, readLocal, useLocal, writeLocal, type Counter, type Plan } from './store'
+import { DAY, acts, dkey, readLocal, useLocal, writeLocal, type Plan } from './store'
 
 type Awards = Record<string, number>
 export const XP_PER_LEVEL = 100
@@ -48,12 +48,11 @@ export const BADGES = [
 export function useGame() {
   const [awards] = useLocal<Awards>('awards', {})
   const [prayers] = useLocal<PrayerLog>('prayer-log', {})
-  const [cheat] = useLocal<Counter>('counter-cheat', newCounter())
   const [moods] = useLocal<Record<string, string>>('mood-log', {})
   const [plan] = useLocal<Plan>('fitness-plan', {})
   const pStreak = prayerStreak(prayers)
-  const streak = Math.max(pStreak, daysSince(cheat))
-  const xp = totalXp(awards) + (pStreak + daysSince(cheat)) * 5
+  const streak = pStreak
+  const xp = totalXp(awards) + pStreak * 5
   const breaths = Object.keys(awards).filter(k => k.startsWith('breath:')).length
   const earned: Record<string, boolean> = {
     first: Object.keys(moods).length > 0,

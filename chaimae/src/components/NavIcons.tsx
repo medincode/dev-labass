@@ -1,7 +1,7 @@
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 const paths: Record<string, React.ReactNode> = {
   home: <><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5" /><path d="M10 20v-5h4v5" /></>,
-  cheat: <><path d="M4 11c0-4 3.6-7 8-7s8 3 8 7z" /><path d="M3.5 14.2c1.2 1 2.2 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0" /><path d="M4.5 17h15v1a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18z" /></>,
+  gratitude: <><path d="M5 4.5h11a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z" /><path d="M9 9h6M9 12.5h4" /></>,
   skincare: <><circle cx="12" cy="12.5" r="7.6" /><path d="M8.7 11.6q1.1-1 2.2 0M13.1 11.6q1.1-1 2.2 0M9.6 15.2q2.4 2 4.8 0" /><path d="M18.8 3.2v3M17.3 4.7h3" /></>,
   prayer: <><path d="M18.5 14.2A7.5 7.5 0 1 1 9.8 5.5a6 6 0 0 0 8.7 8.7z" /><path d="M17 4.5v3M15.5 6h3" /></>,
   mood: <><circle cx="12" cy="12" r="9" /><path d="M8.5 14c.9 1.4 2.1 2 3.5 2s2.6-.6 3.5-2" /><path d="M9 9.5h.01M15 9.5h.01" /></>,

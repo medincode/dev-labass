@@ -2,9 +2,10 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { Back } from './components/Glyph'
 import Home, { type Route } from './pages/Home'
-import CounterPage from './pages/Counter'
 import Prayer from './pages/Prayer'
 import Skincare from './pages/Skincare'
+import Gratitude from './pages/Gratitude'
+import MotDoux from './pages/MotDoux'
 const Fitness = lazy(() => import('./pages/Fitness'))
 const Meditation = lazy(() => import('./pages/Meditation'))
 const Mood = lazy(() => import('./pages/Mood'))
@@ -13,9 +14,9 @@ import NavIcon from './components/NavIcons'
 import Toast from './components/Toast'
 
 
-const NAV: { r: Route; l: string; i: string }[] = [{ r: 'home', l: 'Accueil', i: 'home' }, { r: 'mood', l: 'Mood', i: 'mood' }, { r: 'prayer', l: 'Prière', i: 'prayer' }, { r: 'skincare', l: 'Skincare', i: 'skincare' }, { r: 'cheat', l: 'Eat Clean', i: 'cheat' }, { r: 'fitness', l: 'Get fit', i: 'fitness' }, { r: 'meditation', l: 'Breath good', i: 'meditation' }]
+const NAV: { r: Route; l: string; i: string }[] = [{ r: 'home', l: 'Accueil', i: 'home' }, { r: 'mood', l: 'Mood', i: 'mood' }, { r: 'prayer', l: 'Prière', i: 'prayer' }, { r: 'skincare', l: 'Skincare', i: 'skincare' }, { r: 'gratitude', l: 'Gratitude', i: 'gratitude' }, { r: 'fitness', l: 'Get fit', i: 'fitness' }, { r: 'meditation', l: 'Breath good', i: 'meditation' }]
 
-const ROUTES: Route[] = ['home', 'prayer', 'skincare', 'cheat', 'fitness', 'meditation', 'mood', 'rewards']
+const ROUTES: Route[] = ['home', 'prayer', 'skincare', 'gratitude', 'motdoux', 'fitness', 'meditation', 'mood', 'rewards']
 const fromHash = (): Route => { const h = location.hash.replace(/^#\/?/, '') as Route; return ROUTES.includes(h) ? h : 'home' }
 
 export default function App() {
@@ -30,13 +31,14 @@ export default function App() {
     home: <Home go={setR} />,
     prayer: <Prayer />,
     skincare: <Skincare />,
-    cheat: <CounterPage id="cheat" title="Eat Clean" sub="Jours sans cheat meal" bg="var(--yel)" illus="cheat" />,
+    gratitude: <Gratitude />,
+    motdoux: <MotDoux />,
     fitness: <Fitness />,
     meditation: <Meditation />,
     mood: <Mood />,
     rewards: <Rewards />,
   }[r]
-  const tab: Route = r === 'rewards' ? 'home' : r
+  const tab: Route = r === 'rewards' || r === 'motdoux' ? 'home' : r
   return (
     <MotionConfig reducedMotion="user">
     <div className="app" data-home={r === 'home' ? '' : undefined}>
