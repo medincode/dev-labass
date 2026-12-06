@@ -5,18 +5,16 @@ import { Next, Prev } from '../components/Glyph'
 import Icon3D from '../components/Icon3D'
 import NavIcon from '../components/NavIcons'
 import TitleLogo from '../components/TitleLogo'
-import { PRAYERS, award, bestPrayerStreak, isFull, prayerStreak, type PrayerLog } from '../game'
+import { PRAYERS, award, isFull, type PrayerLog } from '../game'
 import { NAME, dkey, useLocal } from '../store'
 
 const DOW = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
-const coach = (n: number, left: number) => left === 0 ? `Machallah ${NAME}, tes 5 prières sont faites aujourd'hui.`
-  : n === 0 ? `Bismillah ${NAME}, une prière après l'autre.` : n < 7 ? `Continue ${NAME}, ton streak grandit !` : n < 30 ? `Régulière ${NAME}, belle constance !` : `Mode légende ${NAME}, machallah.`
+const coach = (left: number) => left === 0 ? `Machallah ${NAME}, tes 5 prières sont faites aujourd'hui.` : left === 5 ? `Bismillah ${NAME}, une prière après l'autre.` : `Continue ${NAME}, encore ${left} !`
 
 export default function Prayer() {
   const [log, setLog] = useLocal<PrayerLog>('prayer-log', {})
   const [cur, setCur] = useState(() => { const d = new Date(); d.setDate(1); return d })
   const today = dkey(), done = log[today] ?? []
-  const streak = prayerStreak(log), best = bestPrayerStreak(log)
   const total = Object.values(log).reduce((n, l) => n + l.length, 0)
   const toggle = (id: string) => {
     const next = done.includes(id) ? done.filter(x => x !== id) : [...done, id]
@@ -34,10 +32,9 @@ export default function Prayer() {
       <p className="sub">Tes 5 prières par jour</p>
       <motion.div className="hero glass center" style={{ '--t': 'var(--lav)' } as React.CSSProperties} initial={{ scale: .94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
         <Icon3D name="prayer" size={104} float />
-        {streak >= 7 && <Icon3D name="flame" size={44} float style={{ position: 'absolute', right: 18, top: 18 }} />}
-        <div className="big"><AnimatedNumber value={streak} /></div>
-        <div>jour{streak > 1 ? 's' : ''} d'affilée avec les 5 prières</div>
-        <p className="msg">{coach(streak, PRAYERS.length - done.length)}</p>
+        <div className="big"><AnimatedNumber value={done.length} />/{PRAYERS.length}</div>
+        <div>prières aujourd'hui</div>
+        <p className="msg">{coach(PRAYERS.length - done.length)}</p>
       </motion.div>
 
       <motion.div className="card glass" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .08 }}>
@@ -46,9 +43,10 @@ export default function Prayer() {
           {PRAYERS.map((p, i) => {
             const ok = done.includes(p.id)
             return (
-              <motion.button key={p.id} className={'exrow' + (ok ? ' ok' : '')} onClick={() => toggle(p.id)} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * .04 }} whileTap={{ scale: .97 }}>
-                <span className="n">{i + 1}</span><span className="t">{p.label} <small className="mute">· {p.sub}</small></span>
-                <AnimatePresence>{ok && <Icon3D name="check" size={26} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} />}</AnimatePresence>
+              <motion.button key={p.id} className={'exrow' + (ok ? ' ok' : '')} onClick={() => toggle(p.id)} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * .04 }} whileTap={{ scale: .97 }} aria-pressed={ok}>
+                <Icon3D name={p.icon} size={44} />
+                <span className="t">{p.label} <small className="mute">· {p.sub}</small></span>
+                <span className={'chk' + (ok ? ' on' : '')}><AnimatePresence>{ok && <Icon3D name="check" size={26} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} />}</AnimatePresence></span>
               </motion.button>
             )
           })}
@@ -56,7 +54,7 @@ export default function Prayer() {
       </motion.div>
 
       <div className="row" style={{ gap: 10, marginBottom: 14 }}>
-        {[[best, 'meilleur streak', 'trophy'], [fullDays, 'jours complets', 'chart'], [total, 'prières', 'prayer']].map(([v, l, ic]) => (
+        {[[fullDays, 'jours complets', 'chart'], [total, 'prières', 'prayer']].map(([v, l, ic]) => (
           <motion.div key={l} whileHover={{ y: -4, scale: 1.04 }} className="stat glass"><NavIcon name={ic as string} size={22} /><b>{v}</b><small>{l}</small></motion.div>
         ))}
       </div>

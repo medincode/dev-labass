@@ -1,15 +1,34 @@
 name: Build iOS Chaimagnifique
 on:
   workflow_dispatch:
+  push:
+    branches: [main]   # commit contenant [ios-chaimae] -> IPA non signé + release
+permissions:
+  contents: write
 jobs:
   ios:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ios-chaimae]')
     runs-on: macos-15
     defaults: { run: { working-directory: chaimae } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: chaimae/package-lock.json }
-      - run: npm ci && npm run build
-      - run: npm i @capacitor/ios@^8 --no-save && (test -d ios || npx cap add ios) && npx cap sync ios
-      - name: Build non signé (simulateur)
-        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - run: npm ci && npm i @capacitor/ios@^8 --no-save && npm run build
+      - run: test -d ios || npx cap add ios
+      - run: npx cap sync ios
+      - name: Build non signé (iphoneos)
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Créer l'IPA
+        run: |
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr Chaimagnifique-v${{ steps.v.outputs.version }}.ipa Payload
+      - name: Publier la release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          TAG="chaimagnifique-ios-v${{ steps.v.outputs.version }}"
+          IPA=Chaimagnifique-v${{ steps.v.outputs.version }}.ipa
+          gh release view "$TAG" >/dev/null 2>&1 && gh release upload "$TAG" "$IPA" --clobber \
+            || gh release create "$TAG" "$IPA" --target "${{ github.sha }}" --title "Chaimagnifique iOS v${{ steps.v.outputs.version }}" --notes "IPA non signé (à signer via Sideloadly/AltStore)"

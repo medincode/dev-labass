@@ -469,3 +469,5 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 /* --- Chaimagnifique : logo wordmark plus large, orbite lente, thème clair fixe --- */
 .brand{height:auto;width:158px;max-width:46vw}
 .orbit{cursor:pointer}
+
+.exrow .chk{width:30px;height:30px;border-radius:50%;border:2px solid #1b152422;display:grid;place-items:center;flex:none}.exrow .chk.on{border-color:transparent}

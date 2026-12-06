@@ -16,11 +16,11 @@ const totalXp = (a: Awards) => Object.values(a).reduce((s, v) => s + v, 0)
 
 export type PrayerLog = Record<string, string[]>
 export const PRAYERS = [
-  { id: 'fajr', label: 'Fajr', sub: 'Aube' },
-  { id: 'dhuhr', label: 'Dhuhr', sub: 'Midi' },
-  { id: 'asr', label: 'Asr', sub: 'Après-midi' },
-  { id: 'maghrib', label: 'Maghrib', sub: 'Coucher du soleil' },
-  { id: 'isha', label: 'Isha', sub: 'Nuit' },
+  { id: 'fajr', label: 'Sobh', sub: 'Aube', icon: 'sobh' },
+  { id: 'dhuhr', label: 'Dhuhr', sub: 'Midi', icon: 'dhuhr' },
+  { id: 'asr', label: 'Asr', sub: 'Après-midi', icon: 'asr' },
+  { id: 'maghrib', label: 'Maghrib', sub: 'Coucher du soleil', icon: 'maghrib' },
+  { id: 'isha', label: 'Isha', sub: 'Nuit', icon: 'isha' },
 ] as const
 export const isFull = (log: PrayerLog, k: string) => (log[k]?.length ?? 0) >= PRAYERS.length
 const addDays = (d: Date, n: number) => { const x = new Date(d); x.setDate(x.getDate() + n); return x }

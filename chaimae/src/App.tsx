@@ -24,7 +24,7 @@ export default function App() {
   const goBack = () => { location.hash = '/home' }  // le retour ramène toujours à l'accueil
   useEffect(() => { const on = () => setRoute(fromHash()); window.addEventListener('hashchange', on); return () => window.removeEventListener('hashchange', on) }, [])
   useEffect(() => { const h = document.documentElement; h.dataset.theme = 'light'; document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#f5f1f8') }, [])
-  useEffect(() => { document.title = 'Chaimagnifique' }, [])
+  useEffect(() => { document.title = 'Chaimagnifique v' + __APP_VERSION__ }, [])
   const page = {
     home: <Home go={setR} />,
     prayer: <Prayer />,
