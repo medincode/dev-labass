@@ -49,8 +49,7 @@ export default function Home({ go }: { go: (r: Route) => void }) {
         </div>
       </motion.div>
 
-      <motion.div variants={item} style={{ marginBottom: 4 }}>
-        <p className="eyebrow">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+      <motion.div variants={item} style={{ marginBottom: 0, marginTop: -6 }}>
         <h1 style={{ marginBottom: 0 }}>{hello()} <b>{NAME}</b> !</h1>
       </motion.div>
 
