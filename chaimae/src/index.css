@@ -543,3 +543,14 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 /* notifications transparentes (verre clair, sans flou pour rester léger) */
 .toast{background:rgba(255,255,255,.62);color:var(--ink);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(120,80,160,.18)}
 .toast small{opacity:1;color:var(--mute)}
+
+.md-badge{display:inline-block;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:13px;padding:4px 14px;border-radius:999px;background:linear-gradient(135deg,#ffe0ee,#efe3ff);color:#a24b7e;margin-bottom:8px}
+.md-msg{margin:0}.md-w{display:inline-block;white-space:nowrap}
+.md-l{display:inline-block;opacity:0;animation:mdl .25s ease-out forwards}
+@keyframes mdl{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.md-l{animation:none;opacity:1}}
+
+.md-w{margin-right:.28em}
+/* points qui tournent : le contain:paint les rognait derrière la ligne */
+.aura{contain:size layout style}
+.aura::after{opacity:1;z-index:2}

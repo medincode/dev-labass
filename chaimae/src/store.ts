@@ -52,7 +52,7 @@ export const MOODS = [
 export const SPORTS = [
   { id: 'muscu', label: 'Musculation', c: '#f6c9bd' },
   { id: 'cardio', label: 'Cardio', c: '#efd9cf' },
-  { id: 'danse', label: 'Danse', c: '#f5cfe3' },
+  { id: 'danse', label: 'Danse orientale', c: '#f5cfe3' },
   { id: 'stretching', label: 'Stretching', c: '#dccff5' },
   { id: 'marche', label: 'Marche', c: '#cfe9dc' },
 ] as const

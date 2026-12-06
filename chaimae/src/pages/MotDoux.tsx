@@ -76,12 +76,16 @@ export default function MotDoux() {
     <div className="scroll">
       <TitleLogo name="motsdoux" alt="Mots doux" />
       <motion.img src={him} alt="" className="md-av" draggable={false} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} />
-      <h2 className="md-title">Mot doux du jour</h2>
       <motion.div className="md-bubble" initial={{ y: 24, opacity: 0, scale: .95 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: .1 }}>
+        <span className="md-badge">Mot doux du jour</span>
         <motion.button aria-label="Coeur" key={beat} onClick={() => setBeat(b => b + 1)} animate={{ scale: [1, 1.35, 1] }} transition={{ duration: .5 }} style={{ display: 'block', margin: '0 auto 6px' }}>
           <Icon3D name="heart" size={52} float />
         </motion.button>
-        {msg}
+        <p className="md-msg" key={msg}>
+          {(() => { let n = 0; return msg.split(' ').map((w, wi) => (
+            <span key={wi} className="md-w">{[...w].map((ch, ci) => <span key={ci} className="md-l" style={{ animationDelay: `${.35 + (n++) * .035}s` }}>{ch}</span>)}</span>
+          )) })()}
+        </p>
       </motion.div>
     </div>
   )
