@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Icon3D from '../components/Icon3D'
 import Portal from '../components/Portal'
-import { useRail } from '../components/useRail'
 import TitleLogo from '../components/TitleLogo'
 import { Close, Next, Prev } from '../components/Glyph'
 import { award } from '../game'
@@ -18,8 +17,6 @@ export default function Fitness() {
   const [prog, setProg] = useState<string>('')
   const [done, setDone] = useLocal<Record<string, string[]>>('prog-done', {})
   const group = GROUPS.find(g => g.id === grp)
-  const openGroup = (id: string) => { setGrp(id); setProg(GROUPS.find(x => x.id === id)!.ids[0]) }
-  const rail = useRail(216)
   const pid = prog || group?.ids[0] || ''
   const dk = `${dkey()}:${pid}`
   const exDone = done[dk] ?? []
@@ -52,18 +49,7 @@ export default function Fitness() {
         <TitleLogo name="getfit" alt="Get fit" />
         <motion.span key={count} className="vbadge glass" initial={{ scale: 1.3 }} animate={{ scale: 1 }}>{count} séance{count > 1 ? 's' : ''} ce mois</motion.span>
       </div>
-      <p className="sub">Ton planning sport</p>
-      <div className="sportsbar">
-        {rail.can && <button className="arr l glass" aria-label="Précédent" onClick={() => rail.by(-1)}><Prev /></button>}
-        <div ref={rail.ref} className="sportrail" {...rail.bind}>
-          {GROUPS.map(g => (
-            <motion.button key={g.id} className="sitem glass" onClick={() => { if (!rail.moved()) openGroup(g.id) }} whileHover={{ y: -4 }} whileTap={{ scale: .92 }}>
-              <Icon3D name={g.icon} size={62} /><b>{g.label}</b>
-            </motion.button>
-          ))}
-        </div>
-        {rail.can && <button className="arr r glass" aria-label="Suivant" onClick={() => rail.by(1)}><Next /></button>}
-      </div>
+      <p className="sub">Clique sur une date pour planifier ton jour de sport, et choisis ton sport</p>
 
       <motion.div className="card glass" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         <div className="row" style={{ marginBottom: 12 }}>

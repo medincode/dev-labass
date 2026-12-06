@@ -7,6 +7,7 @@ import { award } from '../game'
 import { dkey, useLocal } from '../store'
 
 const DOW = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
+const ICONS = ['mood-happy', 'heart', 'star']
 const HINTS = ['Ce qui m\'a fait sourire…', 'Ma gratitude du jour…', 'Un moment doux…']
 type Log = Record<string, string[]>
 
@@ -28,7 +29,7 @@ export default function Gratitude() {
       <TitleLogo name="gratitude" alt="Gratitude" />
       <p className="sub">Trois lignes par jour</p>
       <div className="card glass">
-        {HINTS.map((h, i) => <input key={i} className="gr-in" placeholder={h} value={lines[i] ?? ''} maxLength={140} onChange={e => edit(i, e.target.value)} />)}
+        {HINTS.map((h, i) => <div key={i} className="gr-row"><Icon3D name={ICONS[i]} size={36} /><input className="gr-in" placeholder={h} value={lines[i] ?? ''} maxLength={140} onChange={e => edit(i, e.target.value)} /></div>)}
       </div>
       <div className="card glass">
         <div className="row" style={{ marginBottom: 10 }}>

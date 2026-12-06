@@ -510,3 +510,9 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 
 .qs{grid-template-columns:repeat(5,1fr);gap:6px}.qs-item{padding:10px 2px 8px;border-radius:20px}.qs-item b{font-size:17px}.qs-item small{font-size:9.5px}.qs-item svg{width:20px;height:20px}
 .sportrail{justify-content:center}
+
+.md-title{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:20px;text-align:center;margin:10px 0 12px;color:var(--ink)}
+.md-bubble{position:relative;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.35;text-align:center;padding:22px 20px;margin:0 6px 20px;border-radius:30px;background:#fff;color:var(--ink);box-shadow:0 12px 30px rgba(190,110,160,.22)}
+.md-bubble::before{content:'';position:absolute;left:50%;top:-12px;margin-left:-14px;width:28px;height:28px;background:#fff;border-radius:6px 0 0 0;transform:rotate(45deg) skew(8deg,8deg)}
+.md-card{display:none}
+.gr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}.gr-row .gr-in{margin:0;flex:1}

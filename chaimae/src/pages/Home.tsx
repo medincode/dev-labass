@@ -11,11 +11,12 @@ import { NAME, acts, dkey, hello, useLocal } from '../store'
 
 export type Route = 'home' | 'prayer' | 'skincare' | 'gratitude' | 'motdoux' | 'fitness' | 'meditation' | 'mood' | 'rewards'
 const HUB: { r: Route; label: string; icon: string; c: string; angle: number }[] = [
-  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -126 },
-  { r: 'fitness', label: 'Sport', icon: 'fitness', c: 'var(--mint)', angle: -54 },
-  { r: 'meditation', label: 'Breathing', icon: 'meditation', c: 'var(--peach)', angle: 18 },
-  { r: 'skincare', label: 'Skincare', icon: 'skincare', c: 'var(--rose)', angle: 90 },
-  { r: 'gratitude', label: 'Gratitude', icon: 'gratitude', c: 'var(--yel)', angle: 162 },
+  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -120 },
+  { r: 'fitness', label: 'Sport', icon: 'fitness', c: 'var(--mint)', angle: -60 },
+  { r: 'meditation', label: 'Breathing', icon: 'meditation', c: 'var(--peach)', angle: 0 },
+  { r: 'skincare', label: 'Skincare', icon: 'skincare', c: 'var(--rose)', angle: 60 },
+  { r: 'gratitude', label: 'Gratitude', icon: 'gratitude', c: 'var(--yel)', angle: 120 },
+  { r: 'motdoux', label: 'Mots doux', icon: 'heart', c: 'var(--rose)', angle: 180 },
 ]
 const list = { show: { transition: { staggerChildren: .03 } } }
 const item = { hidden: { y: 26, opacity: 0, scale: .97 }, show: { y: 0, opacity: 1, scale: 1, transition: { type: 'spring' as const, stiffness: 260, damping: 20 } } }
@@ -44,9 +45,6 @@ export default function Home({ go }: { go: (r: Route) => void }) {
           <motion.img src={logo} alt="Chaimagnifique" className="brand" whileHover={{ scale: 1.06, rotate: -2 }} />
         </div>
         <div className="row" style={{ gap: 8 }}>
-          <motion.button className="heartbtn glass" aria-label="Mot doux" onClick={() => go('motdoux')} whileHover={{ scale: 1.1 }} whileTap={{ scale: .88 }}>
-            <Icon3D name="heart" size={32} float />
-          </motion.button>
           <motion.button className="lvl glass" onClick={() => go('rewards')} whileHover={{ scale: 1.06 }} whileTap={{ scale: .94 }}>
             <Icon3D name="star" size={30} />
             <div><b>Niv. {g.level}</b><div className="xpbar"><motion.i initial={{ width: 0 }} animate={{ width: g.pct + '%' }} transition={{ duration: 1, ease: 'easeOut' }} /></div></div>

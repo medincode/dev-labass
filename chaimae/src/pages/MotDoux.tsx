@@ -1,3 +1,4 @@
+import '@fontsource/playfair-display/500-italic.css'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import him from '../assets/brand/him.webp'
@@ -73,11 +74,12 @@ export default function MotDoux() {
   const msg = MSGS[(dayOfYear() + new Date().getFullYear() * 7) % MSGS.length]
   return (
     <div className="scroll">
-      <TitleLogo name="motdoux" alt="Mot doux" />
+      <TitleLogo name="motsdoux" alt="Mots doux" />
       <motion.img src={him} alt="" className="md-av" draggable={false} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} />
-      <motion.div className="card glass md-card" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .1 }}>
-        <motion.button aria-label="Coeur" key={beat} onClick={() => setBeat(b => b + 1)} animate={{ scale: [1, 1.35, 1] }} transition={{ duration: .5 }} style={{ display: 'block', margin: '0 auto 8px' }}>
-          <Icon3D name="heart" size={64} float />
+      <h2 className="md-title">Mot doux du jour</h2>
+      <motion.div className="md-bubble" initial={{ y: 24, opacity: 0, scale: .95 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: .1 }}>
+        <motion.button aria-label="Coeur" key={beat} onClick={() => setBeat(b => b + 1)} animate={{ scale: [1, 1.35, 1] }} transition={{ duration: .5 }} style={{ display: 'block', margin: '0 auto 6px' }}>
+          <Icon3D name="heart" size={52} float />
         </motion.button>
         {msg}
       </motion.div>
