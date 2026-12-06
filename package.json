@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node tools/build-chaimae.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "apk": "node tools/sync-version.mjs && npm run build && cap sync android && cd android && ./gradlew assembleDebug"
