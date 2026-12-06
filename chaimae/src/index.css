@@ -583,3 +583,4 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .ip-share{font-style:normal;font-size:18px}
 .ip>div{border-radius:30px!important;padding-bottom:22px!important}
 .ip-steps em{font-style:normal;flex:1}
+.aura{border-color:rgba(190,150,235,.4)!important}.aura.a2{border-color:rgba(190,150,235,.28)!important}.aura::after{background:linear-gradient(135deg,#ff9fc4,#b79cf0)!important;opacity:1!important}
