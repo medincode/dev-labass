@@ -486,3 +486,9 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .pill{background:linear-gradient(135deg,#ff9fc4 0%,#f27fb0 50%,#c9a0f5 100%);color:#fff;text-shadow:0 1px 2px rgba(190,70,130,.35);box-shadow:0 8px 22px rgba(242,127,176,.38),inset 0 1px 0 rgba(255,255,255,.5)}
 .pill.ghost{background:var(--ghost);color:var(--ink);text-shadow:none;box-shadow:none}
 .pill.danger{background:linear-gradient(135deg,#ffb199 0%,#ff7aa2 100%);box-shadow:0 8px 22px rgba(255,122,162,.38),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* carte Mood compacte */
+.card.moodcard{padding:8px 12px 2px;margin-bottom:8px}
+.card.moodcard .sm{padding:0 2px;font-size:10px;gap:0}
+.card.moodcard .strip{padding-top:0;padding-bottom:12px;margin-bottom:-10px}
+.card.moodcard .sm.on .float{padding:2px}

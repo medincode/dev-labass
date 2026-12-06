@@ -14,7 +14,7 @@ export default function MoodStrip({ onMore }: { onMore: () => void }) {
   const pick = (id: string) => { if (rail.moved()) return; setLog({ ...log, [g.today]: id }); award('mood:' + g.today, 10) }
   return (
     <motion.div className="card glass moodcard" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
-      <div className="row" style={{ marginBottom: 4 }}>
+      <div className="row" style={{ marginBottom: 0 }}>
         <span className="vbadge glass">Mood</span>
         <button className="more" onClick={onMore}>Stats <Arrow /></button>
       </div>
@@ -23,7 +23,7 @@ export default function MoodStrip({ onMore }: { onMore: () => void }) {
         <div ref={rail.ref} className="strip" {...rail.bind}>
           {MOODS.map(m => (
             <motion.button key={m.id} className={'sm' + (cur === m.id ? ' on' : '')} onClick={() => pick(m.id)} whileHover={{ y: -4 }} whileTap={{ scale: .9 }}>
-              <Icon3D name={'mood-' + m.id} size={46} float={cur === m.id} /><span>{m.label}</span>
+              <Icon3D name={'mood-' + m.id} size={34} float={cur === m.id} /><span>{m.label}</span>
             </motion.button>
           ))}
         </div>
