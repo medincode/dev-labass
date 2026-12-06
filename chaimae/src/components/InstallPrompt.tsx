@@ -4,11 +4,11 @@ import Portal from './Portal'
 
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 const standalone = () => (navigator as unknown as { standalone?: boolean }).standalone === true || matchMedia('(display-mode: standalone)').matches
-const seen = () => { try { return sessionStorage.getItem('install-later') === '1' } catch { return false } }
+let later = false
 
 export default function InstallPrompt() {
-  const [open, setOpen] = useState(() => isIOS() && !standalone() && !seen())
-  const close = () => { try { sessionStorage.setItem('install-later', '1') } catch { /* ignore */ } setOpen(false) }
+  const [open, setOpen] = useState(() => isIOS() && !standalone() && !later)
+  const close = () => { later = true; setOpen(false) }
   return (
     <AnimatePresence>
       {open && (
