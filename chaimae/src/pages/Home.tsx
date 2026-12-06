@@ -9,12 +9,13 @@ import { QUOTES } from '../data/quotes'
 import { useGame, type PrayerLog } from '../game'
 import { NAME, acts, daysSince, dkey, hello, newCounter, useLocal, type Counter } from '../store'
 
-export type Route = 'home' | 'prayer' | 'cheat' | 'fitness' | 'meditation' | 'mood' | 'rewards'
+export type Route = 'home' | 'prayer' | 'skincare' | 'cheat' | 'fitness' | 'meditation' | 'mood' | 'rewards'
 const HUB: { r: Route; label: string; icon: string; c: string; angle: number }[] = [
-  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -138 },
-  { r: 'fitness', label: 'Get fit', icon: 'fitness', c: 'var(--mint)', angle: -42 },
-  { r: 'meditation', label: 'Breath good', icon: 'meditation', c: 'var(--peach)', angle: 42 },
-  { r: 'cheat', label: 'Eat Clean', icon: 'cheat', c: 'var(--yel)', angle: 138 },
+  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -140 },
+  { r: 'skincare', label: 'Skincare', icon: 'skincare', c: 'var(--rose)', angle: 180 },
+  { r: 'fitness', label: 'Get fit', icon: 'fitness', c: 'var(--mint)', angle: -40 },
+  { r: 'meditation', label: 'Breath good', icon: 'meditation', c: 'var(--peach)', angle: 40 },
+  { r: 'cheat', label: 'Eat Clean', icon: 'cheat', c: 'var(--yel)', angle: 140 },
 ]
 const list = { show: { transition: { staggerChildren: .03 } } }
 const item = { hidden: { y: 26, opacity: 0, scale: .97 }, show: { y: 0, opacity: 1, scale: 1, transition: { type: 'spring' as const, stiffness: 260, damping: 20 } } }
@@ -49,7 +50,7 @@ export default function Home({ go }: { go: (r: Route) => void }) {
         </div>
       </motion.div>
 
-      <motion.div variants={item} style={{ marginBottom: 0, marginTop: -6 }}>
+      <motion.div variants={item} style={{ marginBottom: 14, marginTop: -6 }}>
         <h1 style={{ marginBottom: 0 }}>{hello()} <b>{NAME}</b> !</h1>
       </motion.div>
 

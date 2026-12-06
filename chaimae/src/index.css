@@ -492,3 +492,6 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .card.moodcard .sm{padding:0 2px;font-size:10px;gap:0}
 .card.moodcard .strip{padding-top:0;padding-bottom:12px;margin-bottom:-10px}
 .card.moodcard .sm.on .float{padding:2px}
+
+.card.moodcard .sm.on img{border-radius:50%;padding:4px;background:var(--surf-hi);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 16px rgba(90,60,140,.16);box-sizing:content-box}
+.prcard.sk{flex:0 0 calc((100% - 10px)/2)}
