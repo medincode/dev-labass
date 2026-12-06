@@ -562,10 +562,17 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .md-badge,.md-sign{font-family:'Outfit',sans-serif;font-style:normal}
 .md-env{position:relative;display:block;width:240px;height:160px;margin:0 auto 34px;background:none;border:0;padding:0;perspective:700px;cursor:pointer}
 .md-env>span{position:absolute;display:block}
-.md-front{inset:0;border-radius:14px;background:linear-gradient(135deg,#ffc2dc,#f7a8cf);box-shadow:0 14px 30px rgba(190,110,160,.35);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
-.md-env::before{content:'';position:absolute;inset:0;border-radius:14px;background:#f48fbd;box-shadow:0 14px 30px rgba(190,110,160,.35)}
-.md-flap{left:0;right:0;top:0;height:82px;background:linear-gradient(#ffd3e6,#f9b5d4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3}
-.md-ltr{left:16px;right:16px;top:14px;bottom:20px;background:#fff;border-radius:8px;z-index:1}
-.md-front{z-index:2}
-.md-seal{left:50%;top:50%;transform:translate(-50%,-30%);z-index:4;color:#e0406f;font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.md-bk{inset:0;border-radius:14px;background:#e9e0f3;box-shadow:0 14px 30px rgba(150,110,190,.3)}
+.md-ltr{left:16px;right:16px;top:14px;bottom:20px;background:#fff0f7;border-radius:8px;z-index:1;transition:transform .45s ease .3s}
+.md-front{inset:0;border-radius:14px;background:linear-gradient(#fff,#f4eefa);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.md-flap{left:0;right:0;top:0;height:94px;background:linear-gradient(#fff,#ebe2f5);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top;z-index:3;transition:transform .6s ease,z-index 0s .3s}
+.md-env.on .md-flap{transform:rotateX(180deg);z-index:0}
+.md-env.on .md-ltr{transform:translateY(-40px)}
+.md-seal{left:50%;top:50%;transform:translate(-50%,-30%);z-index:4;color:#e0406f;font-size:26px;transition:opacity .2s}
+.md-env.on .md-seal{opacity:0}
+.md-ht{top:30%;z-index:5;color:#f06a9a;font-size:16px;opacity:0;animation:mdht 1.3s ease-out forwards}
+@keyframes mdht{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-120px) scale(1.1)}}
 .md-hint{left:0;right:0;bottom:-26px;text-align:center;font-family:'Outfit',sans-serif;font-size:13px;color:#a24b7e}
+.md-env.on .md-hint{opacity:0}
+.md-back{display:block;width:fit-content;margin:0 auto;padding:6px 16px;border-radius:999px;background:linear-gradient(135deg,#ffe0ee,#efe3ff);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#a24b7e;opacity:1}
+.md-hint{left:50%!important;right:auto!important;transform:translateX(-50%);width:max-content;padding:6px 16px;border-radius:999px;background:linear-gradient(135deg,#ffe0ee,#efe3ff);font-weight:600;bottom:-40px!important}

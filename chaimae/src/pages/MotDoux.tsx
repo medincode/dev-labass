@@ -78,11 +78,13 @@ export default function MotDoux() {
       <div className="md-center">
       <AnimatePresence mode="wait">
       {!open ? (
-      <motion.button key="env" className="md-env" onClick={tap} aria-label="Ouvrir l'enveloppe" exit={{ scale: .8, opacity: 0, y: 20 }} animate={flap ? {} : { y: [0, -6, 0] }} transition={flap ? {} : { repeat: Infinity, duration: 2.2 }}>
-        <motion.span className="md-flap" animate={{ rotateX: flap ? 180 : 0 }} transition={{ duration: .6 }} />
-        <motion.span className="md-ltr" animate={{ y: flap ? -44 : 0 }} transition={{ delay: .3, duration: .45 }} />
+      <motion.button key="env" className={'md-env' + (flap ? ' on' : '')} onClick={tap} aria-label="Ouvrir l'enveloppe" exit={{ scale: .8, opacity: 0, y: 20 }}>
+        <span className="md-bk" />
+        <span className="md-ltr" />
         <span className="md-front" />
+        <span className="md-flap" />
         <span className="md-seal">♥</span>
+        {flap && [0, 1, 2, 3, 4, 5].map(i => <span key={i} className="md-ht" style={{ left: `${18 + i * 13}%`, animationDelay: `${.25 + i * .09}s` }}>♥</span>)}
         <span className="md-hint">Touche l'enveloppe</span>
       </motion.button>
       ) : (
@@ -97,7 +99,7 @@ export default function MotDoux() {
       </motion.div>
       )}
       </AnimatePresence>
-      <p className="md-back">Reviens demain pour un nouveau mot doux 💌</p>
+      {open && <motion.span className="md-back" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }}>Reviens demain pour un nouveau mot doux 💌</motion.span>}
       </div>
     </div>
   )
