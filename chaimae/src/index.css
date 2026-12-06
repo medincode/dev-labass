@@ -560,3 +560,12 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .md-bubble::before{display:none}.md-bubble{margin-top:14px}.md-sign{display:block;margin-top:12px;font-family:inherit;font-style:normal;font-weight:600;font-size:15px;color:#a24b7e}
 .md-center{min-height:62vh;display:flex;flex-direction:column;justify-content:center}.md-back{text-align:center;font-size:13px;color:#a24b7e;opacity:.85;margin:0}
 .md-badge,.md-sign{font-family:'Outfit',sans-serif;font-style:normal}
+.md-env{position:relative;display:block;width:240px;height:160px;margin:0 auto 34px;background:none;border:0;padding:0;perspective:700px;cursor:pointer}
+.md-env>span{position:absolute;display:block}
+.md-front{inset:0;border-radius:14px;background:linear-gradient(135deg,#ffc2dc,#f7a8cf);box-shadow:0 14px 30px rgba(190,110,160,.35);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.md-env::before{content:'';position:absolute;inset:0;border-radius:14px;background:#f48fbd;box-shadow:0 14px 30px rgba(190,110,160,.35)}
+.md-flap{left:0;right:0;top:0;height:82px;background:linear-gradient(#ffd3e6,#f9b5d4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3}
+.md-ltr{left:16px;right:16px;top:14px;bottom:20px;background:#fff;border-radius:8px;z-index:1}
+.md-front{z-index:2}
+.md-seal{left:50%;top:50%;transform:translate(-50%,-30%);z-index:4;color:#e0406f;font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.md-hint{left:0;right:0;bottom:-26px;text-align:center;font-family:'Outfit',sans-serif;font-size:13px;color:#a24b7e}

@@ -1,5 +1,6 @@
 import '@fontsource/playfair-display/500-italic.css'
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import TitleLogo from '../components/TitleLogo'
 
 /** Un « je t'aime » différent chaque jour (la liste tourne selon le jour de l'année). */
@@ -68,11 +69,24 @@ const dayOfYear = () => { const d = new Date(); return Math.floor((+new Date(d.g
 
 export default function MotDoux() {
   const msg = MSGS[(dayOfYear() + new Date().getFullYear() * 7) % MSGS.length]
+  const [flap, setFlap] = useState(false)
+  const [open, setOpen] = useState(false)
+  const tap = () => { if (flap) return; setFlap(true); setTimeout(() => setOpen(true), 750) }
   return (
     <div className="scroll">
       <TitleLogo name="motsdoux" alt="Mots doux" />
       <div className="md-center">
-      <motion.div className="md-bubble" initial={{ y: 24, opacity: 0, scale: .95 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: .1 }}>
+      <AnimatePresence mode="wait">
+      {!open ? (
+      <motion.button key="env" className="md-env" onClick={tap} aria-label="Ouvrir l'enveloppe" exit={{ scale: .8, opacity: 0, y: 20 }} animate={flap ? {} : { y: [0, -6, 0] }} transition={flap ? {} : { repeat: Infinity, duration: 2.2 }}>
+        <motion.span className="md-flap" animate={{ rotateX: flap ? 180 : 0 }} transition={{ duration: .6 }} />
+        <motion.span className="md-ltr" animate={{ y: flap ? -44 : 0 }} transition={{ delay: .3, duration: .45 }} />
+        <span className="md-front" />
+        <span className="md-seal">♥</span>
+        <span className="md-hint">Touche l'enveloppe</span>
+      </motion.button>
+      ) : (
+      <motion.div key="msg" className="md-bubble" initial={{ y: 24, opacity: 0, scale: .95 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: .1 }}>
         <span className="md-badge">Mot doux du jour</span>
         <p className="md-msg" key={msg}>
           {(() => { let n = 0; return msg.split(' ').map((w, wi) => (
@@ -81,6 +95,8 @@ export default function MotDoux() {
         </p>
         <span className="md-sign">- Mehdi</span>
       </motion.div>
+      )}
+      </AnimatePresence>
       <p className="md-back">Reviens demain pour un nouveau mot doux 💌</p>
       </div>
     </div>
