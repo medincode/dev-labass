@@ -557,3 +557,4 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 
 .qs{grid-template-columns:repeat(4,1fr)}
 .md-badge{font-family:inherit;font-style:normal;font-weight:600;font-size:12px}
+.md-bubble::before{display:none}.md-bubble{margin-top:14px}.md-sign{display:block;margin-top:12px;font-family:inherit;font-style:normal;font-weight:600;font-size:15px;color:#a24b7e}
