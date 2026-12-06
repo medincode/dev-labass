@@ -23,13 +23,16 @@ const item = { hidden: { y: 26, opacity: 0, scale: .97 }, show: { y: 0, opacity:
 export default function Home({ go }: { go: (r: Route) => void }) {
   const g = useGame()
   const [plog] = useLocal<PrayerLog>('prayer-log', {})
+  const [slog] = useLocal<Record<string, string[]>>('skin-log', {})
+  const [glog] = useLocal<Record<string, string[]>>('gratitude-log', {})
   const [blog] = useLocal<Record<string, number[]>>('breath-log', {})
   const lastB = Object.keys(blog).sort().pop()
   const ago = lastB ? Math.round((Date.parse(dkey() + 'T12:00') - Date.parse(lastB + 'T12:00')) / 86400000) : null
   const month = dkey().slice(0, 7)
   const sessions = Object.keys(g.plan).filter(k => k.startsWith(month)).reduce((n, k) => n + acts(g.plan, k).length, 0)
   const stats = [
-    { i: 'prayer', v: (plog[dkey()]?.length ?? 0), l: 'Prière', u: '/5' }, { i: 'fitness', v: sessions, l: 'Séances', u: '' }, { i: 'meditation', v: ago === null ? '—' : ago === 0 ? 'Auj.' : ago === 1 ? 'Hier' : `${ago}j`, l: 'Breathing', u: '' },
+    { i: 'prayer', v: (plog[dkey()]?.length ?? 0), l: 'Prière', u: '/5' }, { i: 'skincare', v: slog[dkey()]?.length ? '✓' : '—', l: 'Skincare', u: '' }, { i: 'fitness', v: sessions, l: 'Séances', u: '' }, { i: 'meditation', v: ago === null ? '—' : ago === 0 ? 'Auj.' : ago === 1 ? 'Hier' : `${ago}j`, l: 'Breathing', u: '' },
+    { i: 'gratitude', v: Object.keys(glog).filter(k => k.startsWith(month)).length, l: 'Gratitude', u: 'j' },
   ]
   // Citation du jour : tirée au hasard mais stable pour la journée (pas modifiable).
   const spin = useSpin(HUB.map(h => h.angle), 138, 160, 7)

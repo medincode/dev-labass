@@ -507,3 +507,5 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .pin input{width:150px;text-align:center;letter-spacing:.5em;font-size:26px}
 .md-av{display:block;margin:0 auto;width:min(60vw,240px)}
 .md-card{text-align:center;font-family:var(--display);font-size:22px;line-height:1.3;padding:22px 18px}
+
+.qs{grid-template-columns:repeat(5,1fr);gap:6px}.qs-item{padding:10px 2px 8px;border-radius:20px}.qs-item b{font-size:17px}.qs-item small{font-size:9.5px}.qs-item svg{width:20px;height:20px}
