@@ -521,3 +521,16 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .nav button{flex:1 1 0;min-width:0;width:auto;height:42px;border-radius:20px}
 .nav .pill-bg{border-radius:20px}
 .nav svg{width:20px;height:20px}
+
+/* étoiles qui scintillent sur les titres : opacité + scale uniquement (compositeur), en pause au scroll / en arrière-plan */
+.tl{position:relative;display:block;width:fit-content;max-width:78%;margin:0 0 6px}
+.tl .title-logo{max-width:100%;margin:0}
+.tw{position:absolute;width:12px;height:12px;pointer-events:none;opacity:0;
+  background:#ffd86b;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:twinkle 2.6s ease-in-out infinite}
+.tw.s1{left:4%;top:6%;animation-delay:0s}
+.tw.s2{right:3%;top:0;width:15px;height:15px;animation-delay:.7s}
+.tw.s3{right:10%;bottom:4%;width:10px;height:10px;animation-delay:1.4s}
+.tw.s4{left:30%;bottom:0;width:9px;height:9px;animation-delay:2s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.tw{animation:none;opacity:.8}}
