@@ -534,3 +534,8 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .tw.s4{left:30%;bottom:0;width:9px;height:9px;animation-delay:2s}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 @media (prefers-reduced-motion:reduce){.tw{animation:none;opacity:.8}}
+
+.gr-btn{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:10px;border-radius:20px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);text-align:left;font-size:15px;color:var(--mute)}
+.gr-btn.ok{color:var(--ink);background:rgba(223,242,230,.55)}
+.gr-btn .gr-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-area{width:100%;margin-top:10px;border-radius:18px;border:1px solid rgba(0,0,0,.08);background:#fff;padding:14px;font:inherit;font-size:16px;color:var(--ink);resize:none;outline:none}
