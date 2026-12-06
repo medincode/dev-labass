@@ -11,6 +11,7 @@ const Mood = lazy(() => import('./pages/Mood'))
 const Rewards = lazy(() => import('./pages/Rewards'))
 import NavIcon from './components/NavIcons'
 import Toast from './components/Toast'
+import InstallPrompt from './components/InstallPrompt'
 
 
 const NAV: { r: Route; l: string; i: string }[] = [{ r: 'home', l: 'Accueil', i: 'home' }, { r: 'mood', l: 'Mood', i: 'mood' }, { r: 'prayer', l: 'Prière', i: 'prayer' }, { r: 'skincare', l: 'Skincare', i: 'skincare' }, { r: 'gratitude', l: 'Gratitude', i: 'gratitude' }, { r: 'motdoux', l: 'Mots doux', i: 'motdoux' }, { r: 'fitness', l: 'Get fit', i: 'fitness' }]
@@ -42,6 +43,7 @@ export default function App() {
     <div className="app" data-home={r === 'home' ? '' : undefined}>
       <div className="blobs" aria-hidden><i /><i /><i /><i /></div>
       <Toast />
+      <InstallPrompt />
       <AnimatePresence>
         {r !== 'home' && (
           <motion.button key="back" className="backbtn glass" aria-label="Retour" onClick={goBack}
