@@ -7,16 +7,15 @@ import Skincare from './pages/Skincare'
 import Gratitude from './pages/Gratitude'
 import MotDoux from './pages/MotDoux'
 const Fitness = lazy(() => import('./pages/Fitness'))
-const Meditation = lazy(() => import('./pages/Meditation'))
 const Mood = lazy(() => import('./pages/Mood'))
 const Rewards = lazy(() => import('./pages/Rewards'))
 import NavIcon from './components/NavIcons'
 import Toast from './components/Toast'
 
 
-const NAV: { r: Route; l: string; i: string }[] = [{ r: 'home', l: 'Accueil', i: 'home' }, { r: 'mood', l: 'Mood', i: 'mood' }, { r: 'prayer', l: 'Prière', i: 'prayer' }, { r: 'skincare', l: 'Skincare', i: 'skincare' }, { r: 'gratitude', l: 'Gratitude', i: 'gratitude' }, { r: 'motdoux', l: 'Mots doux', i: 'motdoux' }, { r: 'fitness', l: 'Get fit', i: 'fitness' }, { r: 'meditation', l: 'Breath good', i: 'meditation' }]
+const NAV: { r: Route; l: string; i: string }[] = [{ r: 'home', l: 'Accueil', i: 'home' }, { r: 'mood', l: 'Mood', i: 'mood' }, { r: 'prayer', l: 'Prière', i: 'prayer' }, { r: 'skincare', l: 'Skincare', i: 'skincare' }, { r: 'gratitude', l: 'Gratitude', i: 'gratitude' }, { r: 'motdoux', l: 'Mots doux', i: 'motdoux' }, { r: 'fitness', l: 'Get fit', i: 'fitness' }]
 
-const ROUTES: Route[] = ['home', 'prayer', 'skincare', 'gratitude', 'motdoux', 'fitness', 'meditation', 'mood', 'rewards']
+const ROUTES: Route[] = ['home', 'prayer', 'skincare', 'gratitude', 'motdoux', 'fitness', 'mood', 'rewards']
 const fromHash = (): Route => { const h = location.hash.replace(/^#\/?/, '') as Route; return ROUTES.includes(h) ? h : 'home' }
 
 export default function App() {
@@ -34,7 +33,6 @@ export default function App() {
     gratitude: <Gratitude />,
     motdoux: <MotDoux />,
     fitness: <Fitness />,
-    meditation: <Meditation />,
     mood: <Mood />,
     rewards: <Rewards />,
   }[r]

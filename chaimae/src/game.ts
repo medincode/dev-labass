@@ -42,7 +42,6 @@ export const BADGES = [
   { id: 'week', name: 'Semaine de feu', desc: '7 jours de streak', icon: 'flame' },
   { id: 'month', name: 'Mois d\'acier', desc: '30 jours de streak', icon: 'trophy' },
   { id: 'sport', name: 'Sportif', desc: '10 séances planifiées', icon: 'medal' },
-  { id: 'zen', name: 'Zen', desc: '5 séances de breathing', icon: 'meditation' },
 ] as const
 
 export function useGame() {
@@ -53,22 +52,19 @@ export function useGame() {
   const pStreak = prayerStreak(prayers)
   const streak = pStreak
   const xp = totalXp(awards) + pStreak * 5
-  const breaths = Object.keys(awards).filter(k => k.startsWith('breath:')).length
   const earned: Record<string, boolean> = {
     first: Object.keys(moods).length > 0,
     week: streak >= 7,
     month: streak >= 30,
     sport: Object.keys(plan).reduce((n, k) => n + acts(plan, k).length, 0) >= 10,
-    zen: breaths >= 5,
   }
   const today = dkey()
   return {
     xp, level: Math.floor(xp / XP_PER_LEVEL) + 1, pct: (xp % XP_PER_LEVEL) / XP_PER_LEVEL * 100,
-    earned, awards, moods, plan, today, breaths,
+    earned, awards, moods, plan, today,
     quests: [
       { id: 'mood', label: 'Logger ton mood', xp: 10, done: !!moods[today] },
       { id: 'fit', label: 'Planifier ta séance', xp: 15, done: acts(plan, today).length > 0 },
-      { id: 'breath', label: 'Finir une vidéo breathing', xp: 20, done: !!awards['breath:' + today] },
     ],
   }
 }

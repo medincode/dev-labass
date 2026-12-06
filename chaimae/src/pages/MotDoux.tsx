@@ -1,8 +1,6 @@
 import '@fontsource/playfair-display/500-italic.css'
 import { motion } from 'framer-motion'
-import { useState } from 'react'
 import him from '../assets/brand/him.webp'
-import Icon3D from '../components/Icon3D'
 import TitleLogo from '../components/TitleLogo'
 
 /** Un « je t'aime » différent chaque jour (la liste tourne selon le jour de l'année). */
@@ -70,7 +68,6 @@ const MSGS = [
 const dayOfYear = () => { const d = new Date(); return Math.floor((+new Date(d.getFullYear(), d.getMonth(), d.getDate()) - +new Date(d.getFullYear(), 0, 0)) / 86400000) }
 
 export default function MotDoux() {
-  const [beat, setBeat] = useState(0)
   const msg = MSGS[(dayOfYear() + new Date().getFullYear() * 7) % MSGS.length]
   return (
     <div className="scroll">
@@ -78,9 +75,6 @@ export default function MotDoux() {
       <motion.img src={him} alt="" className="md-av" draggable={false} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} />
       <motion.div className="md-bubble" initial={{ y: 24, opacity: 0, scale: .95 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: .1 }}>
         <span className="md-badge">Mot doux du jour</span>
-        <motion.button aria-label="Coeur" key={beat} onClick={() => setBeat(b => b + 1)} animate={{ scale: [1, 1.35, 1] }} transition={{ duration: .5 }} style={{ display: 'block', margin: '0 auto 6px' }}>
-          <Icon3D name="heart" size={52} float />
-        </motion.button>
         <p className="md-msg" key={msg}>
           {(() => { let n = 0; return msg.split(' ').map((w, wi) => (
             <span key={wi} className="md-w">{[...w].map((ch, ci) => <span key={ci} className="md-l" style={{ animationDelay: `${.35 + (n++) * .035}s` }}>{ch}</span>)}</span>

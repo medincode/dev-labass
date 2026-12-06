@@ -554,3 +554,6 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 /* points qui tournent : le contain:paint les rognait derrière la ligne */
 .aura{contain:size layout style}
 .aura::after{opacity:1;z-index:2}
+
+.qs{grid-template-columns:repeat(4,1fr)}
+.md-badge{font-family:inherit;font-style:normal;font-weight:600;font-size:12px}

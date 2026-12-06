@@ -9,14 +9,13 @@ import { QUOTES } from '../data/quotes'
 import { useGame, type PrayerLog } from '../game'
 import { NAME, acts, dkey, hello, useLocal } from '../store'
 
-export type Route = 'home' | 'prayer' | 'skincare' | 'gratitude' | 'motdoux' | 'fitness' | 'meditation' | 'mood' | 'rewards'
+export type Route = 'home' | 'prayer' | 'skincare' | 'gratitude' | 'motdoux' | 'fitness' | 'mood' | 'rewards'
 const HUB: { r: Route; label: string; icon: string; c: string; angle: number }[] = [
-  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -120 },
-  { r: 'fitness', label: 'Sport', icon: 'fitness', c: 'var(--mint)', angle: -60 },
-  { r: 'meditation', label: 'Breathing', icon: 'meditation', c: 'var(--peach)', angle: 0 },
-  { r: 'skincare', label: 'Skincare', icon: 'skincare', c: 'var(--rose)', angle: 60 },
-  { r: 'gratitude', label: 'Gratitude', icon: 'gratitude', c: 'var(--yel)', angle: 120 },
-  { r: 'motdoux', label: 'Mots doux', icon: 'heart', c: 'var(--rose)', angle: 180 },
+  { r: 'prayer', label: 'Prière', icon: 'prayer', c: 'var(--lav)', angle: -126 },
+  { r: 'fitness', label: 'Sport', icon: 'fitness', c: 'var(--mint)', angle: -54 },
+  { r: 'skincare', label: 'Skincare', icon: 'skincare', c: 'var(--rose)', angle: 18 },
+  { r: 'gratitude', label: 'Gratitude', icon: 'gratitude', c: 'var(--yel)', angle: 90 },
+  { r: 'motdoux', label: 'Mots doux', icon: 'heart', c: 'var(--rose)', angle: 162 },
 ]
 const list = { show: { transition: { staggerChildren: .03 } } }
 const item = { hidden: { y: 26, opacity: 0, scale: .97 }, show: { y: 0, opacity: 1, scale: 1, transition: { type: 'spring' as const, stiffness: 260, damping: 20 } } }
@@ -26,13 +25,10 @@ export default function Home({ go }: { go: (r: Route) => void }) {
   const [plog] = useLocal<PrayerLog>('prayer-log', {})
   const [slog] = useLocal<Record<string, string[]>>('skin-log', {})
   const [glog] = useLocal<Record<string, string[]>>('gratitude-log', {})
-  const [blog] = useLocal<Record<string, number[]>>('breath-log', {})
-  const lastB = Object.keys(blog).sort().pop()
-  const ago = lastB ? Math.round((Date.parse(dkey() + 'T12:00') - Date.parse(lastB + 'T12:00')) / 86400000) : null
   const month = dkey().slice(0, 7)
   const sessions = Object.keys(g.plan).filter(k => k.startsWith(month)).reduce((n, k) => n + acts(g.plan, k).length, 0)
   const stats = [
-    { i: 'prayer', v: (plog[dkey()]?.length ?? 0), l: 'Prière', u: '/5' }, { i: 'skincare', v: slog[dkey()]?.length ? '✓' : '—', l: 'Skincare', u: '' }, { i: 'fitness', v: sessions, l: 'Séances', u: '' }, { i: 'meditation', v: ago === null ? '—' : ago === 0 ? 'Auj.' : ago === 1 ? 'Hier' : `${ago}j`, l: 'Breathing', u: '' },
+    { i: 'prayer', v: (plog[dkey()]?.length ?? 0), l: 'Prière', u: '/5' }, { i: 'skincare', v: slog[dkey()]?.length ? '✓' : '—', l: 'Skincare', u: '' }, { i: 'fitness', v: sessions, l: 'Séances', u: '' },
     { i: 'gratitude', v: Object.keys(glog).filter(k => k.startsWith(month)).length, l: 'Gratitude', u: 'j' },
   ]
   // Citation du jour : tirée au hasard mais stable pour la journée (pas modifiable).

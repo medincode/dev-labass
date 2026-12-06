@@ -9,7 +9,7 @@ import { MOODS, NAME, dkey, useLocal } from '../store'
 
 const MSG: Record<string, string> = {
   happy: 'Profite à fond de cette énergie !', calm: 'Reste dans cette zen attitude.', angry: 'Respire un coup, ça va passer.',
-  excited: 'Utilise cette énergie pour ton sport !', sad: 'Ça arrive à tout le monde. Une petite respiration ?', stress: 'Un peu de breathing et ça ira mieux.',
+  excited: 'Utilise cette énergie pour ton sport !', sad: 'Ça arrive à tout le monde. Une petite respiration ?', stress: 'Prends un moment calme pour toi',
 }
 export default function Mood() {
   const g = useGame()
