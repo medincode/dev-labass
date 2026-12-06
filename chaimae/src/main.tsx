@@ -10,6 +10,8 @@ import '@fontsource/dm-serif-display/400.css'
 import './index.css'
 import App from './App'
 
+import { startBackup } from './backup'
+startBackup()
 createRoot(document.getElementById('root')!).render(<App />)
 
 // Pause les animations CSS quand l'app est en arrière-plan (économise le GPU/batterie).
