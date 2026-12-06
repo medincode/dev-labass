@@ -6,13 +6,14 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).p
 const I = { fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 const Play = () => <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
 const Pause = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.5" height="14" rx="1.6" /><rect x="13.5" y="5" width="4.5" height="14" rx="1.6" /></svg>
+const Vol = ({ off }: { off: boolean }) => <svg width="20" height="20" viewBox="0 0 24 24" {...I}><path d="M4 9.5v5h4l5 4v-13l-5 4z" />{off ? <path d="M17 9l4 6M21 9l-4 6" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7" />}</svg>
 const Skip = ({ back }: { back: boolean }) => <svg width="30" height="30" viewBox="0 0 24 24" {...I}><path d={back ? 'M4.5 12a7.5 7.5 0 1 0 2.6-5.7M4.5 4v4.5H9' : 'M19.5 12a7.5 7.5 0 1 1-2.6-5.7M19.5 4v4.5H15'} /><text x="12" y="15.2" textAnchor="middle" fontSize="7.5" fontWeight="700" stroke="none" fill="currentColor">15</text></svg>
 
 /** Lecteur vidéo maison : overlay play, barre de progression, ±15 s. Écran maintenu allumé pendant la lecture. */
 export default function VideoPlayer({ src, onEnded, onStart }: { src: string; onEnded?: () => void; onStart?: () => void }) {
   const v = useRef<HTMLVideoElement>(null), box = useRef<HTMLDivElement>(null)
   const [playing, setPlaying] = useState(false), [t, setT] = useState(0), [dur, setDur] = useState(0)
-  const [ui, setUi] = useState(true)
+  const [ui, setUi] = useState(true), [muted, setMuted] = useState(false)
   const hide = useRef<number>(0)
   const wake = () => { setUi(true); clearTimeout(hide.current); hide.current = window.setTimeout(() => v.current && !v.current.paused && setUi(false), 2500) }
   useEffect(() => () => { clearTimeout(hide.current); document.documentElement.classList.remove('video-on'); keepAwake(false) }, [])
@@ -48,6 +49,7 @@ export default function VideoPlayer({ src, onEnded, onStart }: { src: string; on
           <i style={{ width: dur ? (t / dur) * 100 + '%' : 0 }}><b /></i>
         </div>
         <small>{fmt(dur)}</small>
+        <button onClick={() => { const e = v.current!; e.muted = !e.muted; setMuted(e.muted); wake() }} aria-label={muted ? 'Activer le son' : 'Couper le son'}><Vol off={muted} /></button>
       </motion.div>
     </div>
     </>
