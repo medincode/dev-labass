@@ -465,3 +465,5 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .orbit:active{cursor:pointer}
 /* perf : rendu des auras et du halo isolé */
 .glow,.aura{contain:strict}
+
+.vp-skips{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:flex;justify-content:space-between;padding:0 14%;pointer-events:none}.vp-skips button{pointer-events:auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff40}

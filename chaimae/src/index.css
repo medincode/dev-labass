@@ -471,3 +471,13 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .orbit{cursor:pointer}
 
 .exrow .chk{width:30px;height:30px;border-radius:50%;border:2px solid #1b152422;display:grid;place-items:center;flex:none}.exrow .chk.on{border-color:transparent}
+
+.prgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.prcard{position:relative;flex:0 0 calc((100% - 20px)/3);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:22px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);font-size:14px;font-weight:600}
+.prcard .t{display:flex;flex-direction:column;align-items:center;line-height:1.15}.prcard .t small{font-size:10px;font-weight:400}
+.prcard .chk{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:2px solid #1b152422;display:grid;place-items:center}.prcard .chk.on{border-color:transparent}
+.prcard.ok{background:rgba(223,242,230,.85)}
+.stats-s .stat{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:6px 10px!important;min-height:0;border-radius:18px}
+.stats-s .stat b{font-size:16px}.stats-s .stat small{font-size:11px}
+
+.vp-skips{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:flex;justify-content:space-between;padding:0 14%;pointer-events:none}.vp-skips button{pointer-events:auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff40}
