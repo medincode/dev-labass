@@ -28,6 +28,12 @@ export default function Prayer() {
     <div className="scroll">
       <TitleLogo name="priere" alt="Prière" />
       <p className="sub">Tes 5 prières par jour</p>
+      <div className="row stats-s" style={{ gap: 10, marginBottom: 14 }}>
+        {[[fullDays, 'jours complets', 'chart'], [total, 'prières', 'prayer']].map(([v, l, ic]) => (
+          <motion.div key={l} whileHover={{ y: -4, scale: 1.04 }} className="stat glass"><NavIcon name={ic as string} size={16} /><b>{v}</b><small>{l}</small></motion.div>
+        ))}
+      </div>
+
       <motion.div className="card glass" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .08 }}>
         <div className="row" style={{ marginBottom: 6 }}><h3 style={{ margin: 0 }}>Aujourd'hui</h3><small className="mute">{done.length}/{PRAYERS.length}</small></div>
         <div className="prgrid">
@@ -43,12 +49,6 @@ export default function Prayer() {
           })}
         </div>
       </motion.div>
-
-      <div className="row stats-s" style={{ gap: 10, marginBottom: 14 }}>
-        {[[fullDays, 'jours complets', 'chart'], [total, 'prières', 'prayer']].map(([v, l, ic]) => (
-          <motion.div key={l} whileHover={{ y: -4, scale: 1.04 }} className="stat glass"><NavIcon name={ic as string} size={16} /><b>{v}</b><small>{l}</small></motion.div>
-        ))}
-      </div>
 
       <div className="card glass">
         <div className="row" style={{ marginBottom: 10 }}>
