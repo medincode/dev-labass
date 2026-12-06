@@ -9,8 +9,7 @@ import { dkey, useLocal } from '../store'
 
 const LEVELS = [
   { n: 1, c: '#b9e6d6', label: 'Niveau 1', sub: 'Débutant' },
-  { n: 2, c: '#f6e07c', label: 'Niveau 2', sub: 'Intermédiaire' },
-  { n: 3, c: '#b9bdff', label: 'Niveau 3', sub: 'Avancé' },
+  { n: 3, c: '#b9bdff', label: 'Niveau 2', sub: 'Avancé' },
 ]
 const DOW = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 /** Calendrier Wim Hof : un jour est coché dès qu'une vidéo a été lancée. */
@@ -49,7 +48,7 @@ export default function Meditation() {
   const [blog, setBlog] = useLocal<Record<string, number[]>>('breath-log', {})
   const launched = (lvl: number) => { const k = dkey(), cur = blog[k] ?? []; if (!cur.includes(lvl)) setBlog({ ...blog, [k]: [...cur, lvl] }) }
   const [lvl, setLvl] = useState(1)
-  const cur = LEVELS[lvl - 1]
+  const cur = LEVELS.find(l => l.n === lvl)!
   return (
     <div className="scroll">
       <TitleLogo name="breathgood" alt="Breath good" />
