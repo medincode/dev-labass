@@ -516,3 +516,8 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .md-bubble::before{content:'';position:absolute;left:50%;top:-12px;margin-left:-14px;width:28px;height:28px;background:#fff;border-radius:6px 0 0 0;transform:rotate(45deg) skew(8deg,8deg)}
 .md-card{display:none}
 .gr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}.gr-row .gr-in{margin:0;flex:1}
+
+.nav{width:calc(100% - 16px)!important;max-width:420px!important;gap:0;padding:5px;justify-content:space-between}
+.nav button{flex:1 1 0;min-width:0;width:auto;height:42px;border-radius:20px}
+.nav .pill-bg{border-radius:20px}
+.nav svg{width:20px;height:20px}

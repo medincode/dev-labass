@@ -14,7 +14,7 @@ import NavIcon from './components/NavIcons'
 import Toast from './components/Toast'
 
 
-const NAV: { r: Route; l: string; i: string }[] = [{ r: 'home', l: 'Accueil', i: 'home' }, { r: 'mood', l: 'Mood', i: 'mood' }, { r: 'prayer', l: 'Prière', i: 'prayer' }, { r: 'skincare', l: 'Skincare', i: 'skincare' }, { r: 'gratitude', l: 'Gratitude', i: 'gratitude' }, { r: 'fitness', l: 'Get fit', i: 'fitness' }, { r: 'meditation', l: 'Breath good', i: 'meditation' }]
+const NAV: { r: Route; l: string; i: string }[] = [{ r: 'home', l: 'Accueil', i: 'home' }, { r: 'mood', l: 'Mood', i: 'mood' }, { r: 'prayer', l: 'Prière', i: 'prayer' }, { r: 'skincare', l: 'Skincare', i: 'skincare' }, { r: 'gratitude', l: 'Gratitude', i: 'gratitude' }, { r: 'motdoux', l: 'Mots doux', i: 'motdoux' }, { r: 'fitness', l: 'Get fit', i: 'fitness' }, { r: 'meditation', l: 'Breath good', i: 'meditation' }]
 
 const ROUTES: Route[] = ['home', 'prayer', 'skincare', 'gratitude', 'motdoux', 'fitness', 'meditation', 'mood', 'rewards']
 const fromHash = (): Route => { const h = location.hash.replace(/^#\/?/, '') as Route; return ROUTES.includes(h) ? h : 'home' }
@@ -38,7 +38,7 @@ export default function App() {
     mood: <Mood />,
     rewards: <Rewards />,
   }[r]
-  const tab: Route = r === 'rewards' || r === 'motdoux' ? 'home' : r
+  const tab: Route = r === 'rewards' ? 'home' : r
   return (
     <MotionConfig reducedMotion="user">
     <div className="app" data-home={r === 'home' ? '' : undefined}>
@@ -58,7 +58,7 @@ export default function App() {
         {NAV.map(n => (
           <motion.button key={n.r} className={tab === n.r ? 'on' : ''} onClick={() => setR(n.r)} whileHover={{ y: -3 }} whileTap={{ scale: .85 }} aria-label={n.l} title={n.l}>
             {tab === n.r && <motion.i layoutId="pill" className="pill-bg" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
-            <NavIcon name={n.r} size={22} />
+            <NavIcon name={n.r} size={20} />
           </motion.button>
         ))}
       </motion.nav>
