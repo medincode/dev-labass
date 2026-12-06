@@ -481,3 +481,8 @@ html.video-on .vp-wave i,html.video-on .vp-wave i::before{animation-play-state:r
 .stats-s .stat b{font-size:16px}.stats-s .stat small{font-size:11px}
 
 .vp-skips{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:flex;justify-content:space-between;padding:0 14%;pointer-events:none}.vp-skips button{pointer-events:auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff40}
+
+/* Chaimagnifique : boutons principaux girly (rose -> lavande) */
+.pill{background:linear-gradient(135deg,#ff9fc4 0%,#f27fb0 50%,#c9a0f5 100%);color:#fff;text-shadow:0 1px 2px rgba(190,70,130,.35);box-shadow:0 8px 22px rgba(242,127,176,.38),inset 0 1px 0 rgba(255,255,255,.5)}
+.pill.ghost{background:var(--ghost);color:var(--ink);text-shadow:none;box-shadow:none}
+.pill.danger{background:linear-gradient(135deg,#ffb199 0%,#ff7aa2 100%);box-shadow:0 8px 22px rgba(255,122,162,.38),inset 0 1px 0 rgba(255,255,255,.5)}
