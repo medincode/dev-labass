@@ -1,0 +1,15 @@
+name: Build iOS Chaimagnifique
+on:
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-15
+    defaults: { run: { working-directory: chaimae } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: chaimae/package-lock.json }
+      - run: npm ci && npm run build
+      - run: npm i @capacitor/ios@^8 --no-save && (test -d ios || npx cap add ios) && npx cap sync ios
+      - name: Build non signé (simulateur)
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

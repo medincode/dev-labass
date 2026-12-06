@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Chaimagnifique</string>
+    <string name="title_activity_main">Chaimagnifique</string>
+    <string name="package_name">com.chaimagnifique.app</string>
+    <string name="custom_url_scheme">com.chaimagnifique.app</string>
+</resources>
